@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050509">
+<title>Para ti ❤️</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; min-height:100%; }
+  body {
+    min-height:100vh; overflow-x:hidden; background:#050509; color:#fff0f5;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  #pixelSky { position:fixed; inset:0; width:100%; height:100%; z-index:0; }
+  .vignette {
+    position:fixed; inset:0; z-index:1; pointer-events:none;
+    background:radial-gradient(ellipse at center, transparent 15%, rgba(0,0,0,.38) 100%);
+  }
+  main {
+    position:relative; z-index:2; min-height:100svh; width:100%;
+    display:flex; align-items:center; justify-content:center;
+    padding:28px 16px;
+  }
+  .panel {
+    width:min(100%, 490px); text-align:center; padding:30px 24px;
+    border:1px solid rgba(255,115,165,.24); border-radius:26px;
+    background:linear-gradient(145deg, rgba(25,10,22,.84), rgba(8,8,15,.82));
+    box-shadow:0 0 45px rgba(255,35,112,.12), inset 0 0 30px rgba(255,80,140,.035);
+    backdrop-filter:blur(8px);
+    animation:appear 1.2s ease both;
+  }
+  @keyframes appear { from {opacity:0; transform:translateY(22px) scale(.97)} to {opacity:1; transform:none} }
+  .eyebrow { color:#ff8db5; letter-spacing:.28em; font:11px Arial,sans-serif; }
+  h1 { font-size:clamp(29px,8vw,43px); line-height:1.12; margin:13px 0 10px; text-shadow:0 0 22px rgba(255,75,135,.45); }
+  .intro { color:#d7b9c6; font-size:16px; line-height:1.6; margin:0 auto; max-width:320px; }
+  .heart-icon { font-size:34px; filter:drop-shadow(0 0 13px #ff397d); animation:beat 1.4s infinite; }
+  @keyframes beat { 0%,100%{transform:scale(1)} 12%{transform:scale(1.18)} 24%{transform:scale(1)} 36%{transform:scale(1.12)} }
+  .open-btn {
+    margin-top:25px; border:1px solid rgba(255,190,210,.55); border-radius:999px;
+    padding:14px 24px; color:white; font-size:15px; letter-spacing:.04em;
+    background:linear-gradient(110deg,#a91550,#ed397b,#a91550); background-size:200% 100%;
+    box-shadow:0 0 24px rgba(237,57,123,.3); cursor:pointer;
+    transition:transform .2s, box-shadow .2s; animation:shine 4s linear infinite;
+  }
+  @keyframes shine { to {background-position:200% 0} }
+  .open-btn:active { transform:scale(.96); }
+  .video-wrap {
+    display:none; margin-top:24px; animation:letterIn .8s ease both;
+  }
+  .youtube-frame {
+    position:relative; width:100%; aspect-ratio:16/9; overflow:hidden;
+    background:#000; border:1px solid rgba(255,126,170,.4); border-radius:12px;
+    box-shadow:0 0 28px rgba(237,57,123,.16);
+  }
+  .youtube-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video-note { color:#d7b9c6; font:12px Arial,sans-serif; line-height:1.5; margin:12px 0 0; }
+  .finale {
+    display:none; margin-top:24px; padding:24px 18px; text-align:center;
+    border:1px solid rgba(255,126,170,.32); border-radius:17px;
+    background:rgba(14,8,16,.84); color:#f6dce7; line-height:1.8;
+    animation:letterIn 1s ease both;
+  }
+  .finale .final-heart { font-size:35px; color:#ff79aa; text-shadow:0 0 18px #ff397d; animation:beat 1.4s infinite; }
+  .finale h2 { color:#ff9abb; font-size:25px; margin:10px 0 12px; }
+  .finale p { margin:0 0 13px; font-size:16px; }
+  .finale .sign { color:#ff91b8; font-style:italic; margin-top:18px; }
+  .tiny { margin-top:22px; font:11px Arial,sans-serif; color:#8f6578; letter-spacing:.08em; }
+  @media (max-width:380px) { .panel{padding:26px 18px} .finale{padding:20px 15px} .finale p{font-size:15px} }
+  @media (prefers-reduced-motion: reduce) { *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+<canvas id="pixelSky" aria-hidden="true"></canvas>
+<div class="vignette"></div>
+<main>
+  <section class="panel">
+    <div class="heart-icon">♥</div>
+    <div class="eyebrow">MENSAJE PARA EL AMOR DE MI VIDA</div>
+    <h1>Hay algo que<br>quiero decirte...</h1>
+    <p class="intro">Entre millones de personas, qué bonito que la vida me haya llevado hasta ti.</p>
+    <button class="open-btn" id="openBtn">Reproducir mi regalo&nbsp; ♥</button>
+    <div class="video-wrap" id="videoWrap" aria-live="polite">
+      <div class="youtube-frame">
+        <div id="giftVideo"></div>
+      </div>
+      <p class="video-note">Un pedacito de todo lo que quería decirte. 💙</p>
+    </div>
+    <section class="finale" id="finale" aria-live="polite">
+      <div class="final-heart">♥</div>
+      <div class="eyebrow">Y UNA ÚLTIMA COSITA...</div>
+      <h2>Te volvería a elegir</h2>
+      <p>Si pudiera volver al principio de esta historia, volvería a elegir el camino que me llevó hasta ti.</p>
+      <p>Gracias por existir, por llegar a mi vida y por hacer que incluso la distancia tenga algo bonito: saber que al otro lado estás tú.</p>
+      <p>Ojalá este sea uno de muchos años que podamos celebrar juntos. Y que algún día, cuando termine el año, no tenga que desearte un abrazo: pueda simplemente dártelo.</p>
+      <p class="sign">Feliz Año Nuevo, mi niño.<br>Te amo muchísimo, Zam. 💙</p>
+    </section>
+    <div class="tiny">HECHO CON MUCHO AMOR · ♥</div>
+  </section>
+</main>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+(() => {
+  const canvas = document.getElementById('pixelSky');
+  const ctx = canvas.getContext('2d');
+  let w, h, dpr, hearts = [], last = 0;
+  const pixelHeart = [
+    "0011001100",
+    "0111101111",
+    "1111111111",
+    "1111111111",
+    "0111111110",
+    "0011111100",
+    "0001111000",
+    "0000110000"
+  ];
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = Math.floor(w*dpr); canvas.height = Math.floor(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    hearts = [];
+    const count = Math.max(18, Math.min(48, Math.floor(w*h/18000)));
+    for(let i=0;i<count;i++) hearts.push(makeHeart(Math.random()*h));
+  }
+  function makeHeart(y = h + 30) {
+    const scale = Math.random() < .72 ? 2 : (Math.random()<.5 ? 3 : 4);
+    return {
+      x:Math.random()*w, y, scale,
+      speed:.12+Math.random()*.38,
+      alpha:.25+Math.random()*.65,
+      phase:Math.random()*Math.PI*2,
+      hue:Math.random()<.78 ? 338+Math.random()*18 : 285+Math.random()*28,
+      twinkle:.008+Math.random()*.018
+    };
+  }
+  function drawHeart(p, t) {
+    const pulse = .86 + Math.sin(t*.0015+p.phase)*.13;
+    const s = p.scale*pulse;
+    ctx.save();
+    ctx.globalAlpha = p.alpha*(.78+.22*Math.sin(t*.002+p.phase));
+    ctx.shadowColor = `hsla(${p.hue},100%,65%,.8)`;
+    ctx.shadowBlur = p.scale*3;
+    ctx.fillStyle = `hsl(${p.hue},100%,${65+Math.sin(t*.002+p.phase)*8}%)`;
+    const left = p.x - 5*s/2;
+    const top = p.y - 4*s;
+    for(let row=0;row<pixelHeart.length;row++){
+      for(let col=0;col<pixelHeart[row].length;col++){
+        if(pixelHeart[row][col]==='1') ctx.fillRect(left+col*s,top+row*s,s*.88,s*.88);
+      }
+    }
+    ctx.restore();
+  }
+  function frame(t) {
+    ctx.clearRect(0,0,w,h);
+    for(const p of hearts){
+      p.y -= p.speed;
+      p.x += Math.sin(t*.00055+p.phase)*.18;
+      drawHeart(p,t);
+      if(p.y < -45) { Object.assign(p,makeHeart(h+45)); p.x=Math.random()*w; }
+    }
+    requestAnimationFrame(frame);
+  }
+  window.addEventListener('resize',resize,{passive:true});
+  resize(); requestAnimationFrame(frame);
+
+  const btn=document.getElementById('openBtn');
+  const videoWrap=document.getElementById('videoWrap');
+  const finale=document.getElementById('finale');
+
+  // IMPORTANTE: reemplaza este texto por el ID de tu video de YouTube.
+  // Ejemplo: https://www.youtube.com/watch?v=AbC123xyz -> ID: AbC123xyz
+  const YOUTUBE_VIDEO_ID = 'ppYYMGoomgU';
+
+  let player = null;
+  let regaloIniciado = false;
+
+  function mostrarMensajeFinal() {
+    finale.style.display='block';
+    finale.scrollIntoView({behavior:'smooth',block:'center'});
+    // Corazones extra para acompañar el mensaje final.
+    for(let i=0;i<26;i++){
+      const p=makeHeart(h+Math.random()*h*.5);
+      p.x=Math.random()*w; p.speed+=.55; p.scale+=1.2; p.alpha=Math.min(1,p.alpha+.2); hearts.push(p);
+    }
+  }
+
+  // La API avisa cuando YouTube está lista. El reproductor queda preparado,
+  // pero el video solo se inicia cuando Zam toca el botón de la página.
+  window.onYouTubeIframeAPIReady = function() {
+    if (YOUTUBE_VIDEO_ID === 'PEGA_AQUI_ID_DEL_VIDEO') return;
+    player = new YT.Player('giftVideo', {
+      videoId: YOUTUBE_VIDEO_ID,
+      playerVars: {
+        playsinline: 1,
+        rel: 0,
+        modestbranding: 1
+      },
+      events: {
+        onStateChange: function(event) {
+          if (event.data === YT.PlayerState.ENDED) {
+            mostrarMensajeFinal();
+          }
+        }
+      }
+    });
+  };
+
+  btn.addEventListener('click',()=>{
+    videoWrap.style.display='block';
+    btn.textContent='Reproduciendo para ti ♥';
+    btn.disabled=true;
+    videoWrap.scrollIntoView({behavior:'smooth',block:'nearest'});
+
+    // Una pequeña lluvia de corazones al comenzar el regalo.
+    for(let i=0;i<18;i++){
+      const p=makeHeart(h+Math.random()*h*.35);
+      p.x=Math.random()*w; p.speed+=.45; p.scale+=1; hearts.push(p);
+    }
+
+    if (YOUTUBE_VIDEO_ID === 'PEGA_AQUI_ID_DEL_VIDEO') {
+      btn.textContent='Falta configurar el video ♥';
+      btn.disabled=false;
+      return;
+    }
+
+    // Si la API todavía está cargando, el usuario puede tocar Play en YouTube
+    // cuando aparezca el reproductor.
+    if (player && typeof player.playVideo === 'function') {
+      player.playVideo();
+    }
+  });
+})();
+</script>
+</body>
+</html>
